@@ -109,7 +109,7 @@ function App() {
         <a className="button primary compact" href="#cotizar" onClick={() => setQuote(null)}><Plus size={19} /> Nueva cotización</a>
       </header>
       <main className="content">
-        {isDemo && <p className="notice">Demo con datos ficticios. Las cotizaciones son simuladas y se guardan en este navegador.</p>}
+        {isDemo && <p className="notice">Ofertas, indicadores y cotizaciones simulados. Las cotizaciones se guardan en este navegador.</p>}
         {error && <div className="notice" role="alert">{error} <button type="button" onClick={reload}>Reintentar</button></div>}
         {page === 'panel' && <Dashboard data={dashboard} period={period} setPeriod={(value) => {
           setLoading(true)
@@ -400,11 +400,14 @@ function HistoryPage({ data, openQuote }) {
     [medida, marca, cliente].join(' ').toLocaleLowerCase('es-ES').includes(term))
   return <>
     <div className="page-title"><span className="icon-tile"><History size={22} /></span><h1>Historial comercial</h1>
-      <p>Consulta las ofertas importadas y los resultados de las cotizaciones guardadas.</p></div>
+      <p>{isDemo ? 'Consulta las ofertas simuladas y los resultados de las cotizaciones guardadas.'
+        : 'Consulta las ofertas importadas y los resultados de las cotizaciones guardadas.'}</p></div>
     <section className="card history-card">
       <div className="history-tools">
         <div className="segmented" aria-label="Tipo de registro">
-          <button type="button" aria-pressed={tab === 'ofertas'} onClick={() => setTab('ofertas')}>Ofertas importadas</button>
+          <button type="button" aria-pressed={tab === 'ofertas'} onClick={() => setTab('ofertas')}>
+            {isDemo ? 'Ofertas simuladas' : 'Ofertas importadas'}
+          </button>
           <button type="button" aria-pressed={tab === 'cotizaciones'} onClick={() => setTab('cotizaciones')}>Cotizaciones guardadas</button>
         </div>
         <label className="search"><Search size={18} /><input type="search" aria-label="Buscar por medida, marca o cliente" placeholder="Medida, marca o cliente" value={search} onChange={(event) => setSearch(event.target.value)} /></label>

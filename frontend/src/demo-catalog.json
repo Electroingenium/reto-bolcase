@@ -1,0 +1,38 @@
+{
+  "modelosPorMarca": {
+    "ADVANCE": ["29,5-25 ROCK REG"],
+    "AEOLUX": ["23,5-25 AL36", "29,5-25 E4"],
+    "BRI": ["17,5-25VKT", "20,5-25 VKT", "26,5-25 VJT"],
+    "BRIDGESTONE": ["26,5-25 L3"],
+    "FIR": ["23,5-25 E3"],
+    "GOODYEAR": ["20,5-25"],
+    "ITR": ["16,00-24 EMR99", "20,5-25 EMR09", "23,5-25 E3 EMR09", "23,5-25 EMR08", "23,5-25 EMR09", "24,00-35 EMR04", "24,00-35 EMY09", "26,5-25 EMR06", "26,5-25 EMR09", "27,00-49 EMR77", "29,5-25 E4", "29,5-25 EMR06", "29,5-25 EMR08", "29,5-25 EMR09", "29,5-25 EMR28", "29,5-25 EMY04", "29,5-29 EMY03", "35-65-33 EMR27", "750/65-25 EMY04"],
+    "MICHELIN": ["26,5-25 L3"],
+    "YOKOHAMA": ["20,5-25"]
+  },
+  "clientes": [
+    "CLIENTE 01",
+    "CLIENTE 02",
+    "CLIENTE 03",
+    "CLIENTE 04",
+    "CLIENTE 05",
+    "CLIENTE 06",
+    "CLIENTE 07",
+    "CLIENTE 08",
+    "CLIENTE 09",
+    "CLIENTE 10",
+    "CLIENTE 11",
+    "CLIENTE 12",
+    "CLIENTE 13",
+    "CLIENTE 14",
+    "CLIENTE 15",
+    "CLIENTE 16",
+    "CLIENTE 17",
+    "CLIENTE 18",
+    "CLIENTE 19",
+    "CLIENTE 20",
+    "CLIENTE 21",
+    "CLIENTE 22",
+    "CLIENTE 23"
+  ]
+}

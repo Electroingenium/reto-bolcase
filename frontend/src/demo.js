@@ -1,14 +1,10 @@
 import { parseTyre } from './tyre-geometry.js'
+import catalog from './demo-catalog.json' with { type: 'json' }
 
-const products = [
-  { marca: 'NORTE DEMO', medida: '26,5-25 EMR09', cost: 1700 },
-  { marca: 'NORTE DEMO', medida: '23,5-25 L3', cost: 1350 },
-  { marca: 'SIERRA DEMO', medida: '29,5-25 E4', cost: 2400 },
-  { marca: 'SIERRA DEMO', medida: '26,5-25 EMR09', cost: 1790 },
-  { marca: 'COSTA DEMO', medida: '20,5-25 L3', cost: 1050 },
-]
+const { modelosPorMarca, clientes } = catalog
+const products = Object.entries(modelosPorMarca).flatMap(([marca, models]) =>
+  models.map((medida) => ({ marca, medida })))
 const outcomes = ['aceptada', 'rechazada', 'perdida_por_alternativa_propia']
-const clients = ['CLIENTE DEMO A', 'CLIENTE DEMO B', 'CLIENTE DEMO C']
 const quotePrefix = 'bolcase-demo:quote:'
 const roundMoney = (value) => Math.round(value * 100) / 100
 const average = (rows, getValue) => rows.reduce((sum, row) => sum + getValue(row), 0) / rows.length
@@ -19,14 +15,16 @@ const months = Array.from({ length: 18 }, (_, index) => {
   return date.toISOString().slice(0, 7)
 })
 const groups = months.map((mes, month) => Array.from({ length: 5 + (month * 7) % 6 }, (_, index) => {
-  const { marca, medida, cost } = products[(month + index) % products.length]
-  const pcompra = cost + month * 12 + (index * 37) % 100
+  const sample = month * 5 + index
+  const product = sample % products.length
+  const { marca, medida } = products[product]
+  const pcompra = 1050 + (product * 137) % 1400 + month * 12 + (index * 37) % 100
   return {
     id: `${mes}-${index}`,
     fecha: `${mes}-${String(2 + index * 2).padStart(2, '0')}`,
     marca,
     medida,
-    cliente: clients[(month * 2 + index) % clients.length],
+    cliente: clientes[sample % clientes.length],
     pcompra,
     pvp: roundMoney(pcompra * (1.16 + ((month + index) % 9) / 100)),
     resultado: (month * 3 + index * 7) % 11 < 6 ? outcomes[0] : outcomes[1 + (index % 2)],
