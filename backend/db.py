@@ -30,7 +30,7 @@ CREATE TABLE IF NOT EXISTS mensajes (
     texto TEXT NOT NULL,
     recibido_en TEXT NOT NULL,
     estado TEXT NOT NULL DEFAULT 'pendiente'
-        CHECK (estado IN ('pendiente', 'procesado', 'descartado', 'error')),
+        CHECK (estado IN ('pendiente', 'procesado', 'revision', 'descartado', 'error')),
     tipo TEXT,
     extraccion_json TEXT,
     error TEXT,

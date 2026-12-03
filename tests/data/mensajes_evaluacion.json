@@ -1,0 +1,457 @@
+{
+ "contactos": [
+  {
+   "tipo": "cliente",
+   "codigo": "CLIENTE 01",
+   "telefono": "600000101"
+  },
+  {
+   "tipo": "cliente",
+   "codigo": "CLIENTE 05",
+   "email": "compras@cliente05.example"
+  },
+  {
+   "tipo": "cliente",
+   "codigo": "CLIENTE 07",
+   "telefono": "600000107"
+  },
+  {
+   "tipo": "cliente",
+   "codigo": "CLIENTE 10",
+   "telefono": "600000110"
+  },
+  {
+   "tipo": "cliente",
+   "codigo": "CLIENTE 13",
+   "telefono": "600000113"
+  },
+  {
+   "tipo": "cliente",
+   "codigo": "CLIENTE 14",
+   "email": "obras@cliente14.example"
+  },
+  {
+   "tipo": "cliente",
+   "codigo": "CLIENTE 17",
+   "telefono": "600000117"
+  },
+  {
+   "tipo": "cliente",
+   "codigo": "CLIENTE 18",
+   "telefono": "600000118"
+  },
+  {
+   "tipo": "cliente",
+   "codigo": "CLIENTE 21",
+   "email": "taller@cliente21.example"
+  },
+  {
+   "tipo": "cliente",
+   "codigo": "CLIENTE 22",
+   "telefono": "600000122"
+  },
+  {
+   "tipo": "proveedor",
+   "codigo": "PROVEEDOR ITR",
+   "email": "ventas@proveedor-itr.example",
+   "telefono": "600000901"
+  }
+ ],
+ "ofertas_pendientes": [
+  {
+   "cliente": "CLIENTE 13",
+   "lineas": [
+    {
+     "medida": "29,5-25",
+     "modelo": "EMR09",
+     "marca": "ITR",
+     "pcompra": 2035.22,
+     "pvp": 2510
+    }
+   ]
+  },
+  {
+   "cliente": "CLIENTE 18",
+   "lineas": [
+    {
+     "medida": "29,5-25",
+     "modelo": "EMR08",
+     "marca": "ITR",
+     "pcompra": 3083.08,
+     "pvp": 3550
+    }
+   ]
+  },
+  {
+   "cliente": "CLIENTE 05",
+   "lineas": [
+    {
+     "medida": "20,5-25",
+     "modelo": "EMR09",
+     "marca": "ITR",
+     "pcompra": 760.84,
+     "pvp": 1100
+    }
+   ]
+  },
+  {
+   "cliente": "CLIENTE 01",
+   "lineas": [
+    {
+     "medida": "29,5-25",
+     "modelo": "EMR09",
+     "marca": "ITR",
+     "pcompra": 2035.22,
+     "pvp": 2900
+    }
+   ]
+  },
+  {
+   "cliente": "CLIENTE 14",
+   "lineas": [
+    {
+     "medida": "26,5-25",
+     "modelo": "EMR09",
+     "marca": "ITR",
+     "pcompra": 1519.78,
+     "pvp": 1925
+    }
+   ]
+  },
+  {
+   "cliente": "CLIENTE 17",
+   "lineas": [
+    {
+     "medida": "29,5-25",
+     "modelo": "EMY04",
+     "marca": "ITR",
+     "pcompra": 2268.26,
+     "pvp": 3500
+    }
+   ]
+  }
+ ],
+ "mensajes": [
+  {
+   "canal": "whatsapp",
+   "remitente": "+34 600 000 113",
+   "texto": "Buenas! Me pasas precio de 2 ruedas 29,5-25 EMR09? Las necesito para la semana que viene, que tenemos una pala parada.",
+   "esperado": {
+    "tipo": "nueva_solicitud",
+    "medidas": [
+     "29,5-25"
+    ],
+    "cantidades": [
+     2
+    ]
+   }
+  },
+  {
+   "canal": "correo",
+   "remitente": "compras@cliente05.example",
+   "texto": "Hola,\n\nNecesitamos presupuesto para 4 neumáticos 20,5-25 y 2 de 23,5-25, marca indiferente.\n\nGracias",
+   "esperado": {
+    "tipo": "nueva_solicitud",
+    "medidas": [
+     "20,5-25",
+     "23,5-25"
+    ],
+    "cantidades": [
+     4,
+     2
+    ]
+   }
+  },
+  {
+   "canal": "whatsapp",
+   "remitente": "600000101",
+   "texto": "Tienes 26,5-25 en Michelin o Bridgestone? Dame precio de dos",
+   "esperado": {
+    "tipo": "nueva_solicitud",
+    "medidas": [
+     "26,5-25"
+    ]
+   }
+  },
+  {
+   "canal": "correo",
+   "remitente": "ventas@proveedor-itr.example",
+   "texto": "Buenos días,\n\nOs confirmo precio para 29,5-25 EMR09: 2.010 €/ud, disponibilidad inmediata. Precio válido hasta el 15/12.\n\nSaludos",
+   "esperado": {
+    "tipo": "precio_proveedor",
+    "medidas": [
+     "29,5-25"
+    ],
+    "precios": [
+     2010
+    ],
+    "valido_hasta": "2026-12-15"
+   }
+  },
+  {
+   "canal": "correo",
+   "remitente": "ventas@proveedor-itr.example",
+   "texto": "Actualización de precios: la 23,5-25 EMR09 pasa a 1.012,50 € y la 26,5-25 EMR09 a 1.545 €. Resto sin cambios.",
+   "esperado": {
+    "tipo": "precio_proveedor",
+    "medidas": [
+     "23,5-25",
+     "26,5-25"
+    ],
+    "precios": [
+     1012.5,
+     1545
+    ]
+   }
+  },
+  {
+   "canal": "whatsapp",
+   "remitente": "600 000 901",
+   "texto": "Lo del 24.00-35 te lo dejo en 3080 la unidad",
+   "esperado": {
+    "tipo": "precio_proveedor",
+    "medidas": [
+     "24,00-35"
+    ],
+    "precios": [
+     3080
+    ]
+   }
+  },
+  {
+   "canal": "whatsapp",
+   "remitente": "+34 600 000 118",
+   "texto": "Lo de las 29,5-25 nos sale caro. Tenemos otra oferta a 3.300. Si os acercáis lo vemos.",
+   "esperado": {
+    "tipo": "respuesta_oferta",
+    "resultado": "contraoferta",
+    "precio_competencia": 3300
+   }
+  },
+  {
+   "canal": "correo",
+   "remitente": "compras@cliente05.example",
+   "texto": "Hola,\n\nAdjunto pedido de las 2 ITR 20,5-25 que nos ofertasteis. ¿Nos confirmáis plazo de entrega?\n\nGracias",
+   "esperado": {
+    "tipo": "respuesta_oferta",
+    "resultado": "aceptada"
+   }
+  },
+  {
+   "canal": "whatsapp",
+   "remitente": "600000113",
+   "texto": "Al final no, nos quedamos con otro proveedor que nos lo deja más barato",
+   "esperado": {
+    "tipo": "respuesta_oferta",
+    "resultado": "rechazada"
+   }
+  },
+  {
+   "canal": "whatsapp",
+   "remitente": "600000101",
+   "texto": "Ok adelante con las EMR09, mándalas cuando puedas",
+   "esperado": {
+    "tipo": "respuesta_oferta",
+    "resultado": "aceptada"
+   }
+  },
+  {
+   "canal": "correo",
+   "remitente": "obras@cliente14.example",
+   "texto": "Gracias por la oferta. De momento lo dejamos parado, el cliente final no ha confirmado la obra. Os decimos algo.",
+   "esperado": {
+    "tipo": "respuesta_oferta",
+    "resultado": "sin_decision"
+   }
+  },
+  {
+   "canal": "whatsapp",
+   "remitente": "600000107",
+   "texto": "Gracias! Buena semana 👍",
+   "esperado": {
+    "tipo": "otro"
+   }
+  },
+  {
+   "canal": "correo",
+   "remitente": "info@gestoria.example",
+   "texto": "Les informamos de que nuestras oficinas permanecerán cerradas el 8 de diciembre por festivo.",
+   "esperado": {
+    "tipo": "otro"
+   }
+  },
+  {
+   "canal": "whatsapp",
+   "remitente": "600000122",
+   "texto": "Me podéis decir qué vale la 27,00-49? Una sola",
+   "esperado": {
+    "tipo": "nueva_solicitud",
+    "medidas": [
+     "27,00-49"
+    ],
+    "cantidades": [
+     1
+    ]
+   }
+  },
+  {
+   "canal": "correo",
+   "remitente": "taller@cliente21.example",
+   "texto": "Necesitamos 35/65-33 para un dumper, 2 uds, es urgente.",
+   "esperado": {
+    "tipo": "nueva_solicitud",
+    "medidas": [
+     "35/65-33"
+    ],
+    "cantidades": [
+     2
+    ]
+   }
+  },
+  {
+   "canal": "whatsapp",
+   "remitente": "600000117",
+   "texto": "vale pero si me la dejas a 3.300 te la compro ya",
+   "esperado": {
+    "tipo": "respuesta_oferta",
+    "resultado": "contraoferta"
+   }
+  },
+  {
+   "canal": "correo",
+   "remitente": "ventas@proveedor-itr.example",
+   "texto": "Buenos días, os confirmamos que esta semana no hay cambios de precio.",
+   "esperado": {
+    "tipo": [
+     "precio_proveedor",
+     "otro"
+    ]
+   }
+  },
+  {
+   "canal": "whatsapp",
+   "remitente": "600000110",
+   "texto": "Necesito precio de 2 750/65-25 por favor",
+   "esperado": {
+    "tipo": "nueva_solicitud",
+    "medidas": [
+     "750/65-25"
+    ],
+    "cantidades": [
+     2
+    ]
+   }
+  }
+ ],
+ "mensajes_control": [
+  {
+   "canal": "whatsapp",
+   "remitente": "600000113",
+   "texto": "Mándame cotización de 4 cubiertas 23,5-25, da igual la marca",
+   "esperado": {
+    "tipo": "nueva_solicitud",
+    "medidas": [
+     "23,5-25"
+    ],
+    "cantidades": [
+     4
+    ]
+   }
+  },
+  {
+   "canal": "correo",
+   "remitente": "ventas@proveedor-itr.example",
+   "texto": "Os informamos que desde el lunes la 20,5-25 EMR09 sube a 790 euros.",
+   "esperado": {
+    "tipo": "precio_proveedor",
+    "medidas": [
+     "20,5-25"
+    ],
+    "precios": [
+     790
+    ]
+   }
+  },
+  {
+   "canal": "correo",
+   "remitente": "compras@cliente05.example",
+   "texto": "Perfecto, tramitamos el pedido de las dos. Un saludo.",
+   "esperado": {
+    "tipo": "respuesta_oferta",
+    "resultado": "aceptada"
+   }
+  },
+  {
+   "canal": "whatsapp",
+   "remitente": "600000118",
+   "texto": "Gracias pero hemos cerrado ya con otra empresa",
+   "esperado": {
+    "tipo": "respuesta_oferta",
+    "resultado": "rechazada"
+   }
+  },
+  {
+   "canal": "whatsapp",
+   "remitente": "600000101",
+   "texto": "Me cuadra si bajas 150 euros por rueda",
+   "esperado": {
+    "tipo": "respuesta_oferta",
+    "resultado": "contraoferta"
+   }
+  },
+  {
+   "canal": "correo",
+   "remitente": "obras@cliente14.example",
+   "texto": "Recibido. Lo consulto con gerencia y te digo la semana que viene.",
+   "esperado": {
+    "tipo": "respuesta_oferta",
+    "resultado": "sin_decision"
+   }
+  },
+  {
+   "canal": "whatsapp",
+   "remitente": "600000107",
+   "texto": "Te llamo luego que estoy conduciendo",
+   "esperado": {
+    "tipo": "otro"
+   }
+  },
+  {
+   "canal": "whatsapp",
+   "remitente": "600000117",
+   "texto": "Otro taller me la deja en 3.150, ¿puedes igualarlo?",
+   "esperado": {
+    "tipo": "respuesta_oferta",
+    "resultado": "contraoferta",
+    "precio_competencia": 3150
+   }
+  },
+  {
+   "canal": "correo",
+   "remitente": "taller@cliente21.example",
+   "texto": "Buenas, ¿qué precio tendría el 29,5-25 en Michelin? Y aparte necesitaría también una 26,5-25.",
+   "esperado": {
+    "tipo": "nueva_solicitud",
+    "medidas": [
+     "29,5-25",
+     "26,5-25"
+    ]
+   }
+  },
+  {
+   "canal": "whatsapp",
+   "remitente": "600000901",
+   "texto": "Para la 35/65-33 EMR27 tengo 4.390 €/ud, oferta válida hasta el 31/12",
+   "esperado": {
+    "tipo": "precio_proveedor",
+    "medidas": [
+     "35/65-33"
+    ],
+    "precios": [
+     4390
+    ],
+    "valido_hasta": "2026-12-31"
+   }
+  }
+ ]
+}

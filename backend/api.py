@@ -16,7 +16,7 @@ from typing import Annotated, Literal
 
 from fastapi import Depends, FastAPI, Header, HTTPException, Query, status
 
-from . import db, historico, servicios
+from . import db, extraccion, historico, servicios
 from . import esquemas as e
 
 
@@ -60,9 +60,26 @@ def entrada_mensaje(m: e.MensajeEntrada, con: Con):
 
 @app.get("/entrada/mensajes", tags=["entrada"])
 def entrada_mensajes(con: Con,
-                     estado: Literal["pendiente", "procesado", "descartado", "error"] |
+                     estado: Literal["pendiente", "procesado", "revision", "descartado", "error"] |
                      None = None, limite: Annotated[int, Query(ge=1, le=1000)] = 100):
     return servicios.lista_mensajes(con, estado, limite)
+
+
+@app.post("/entrada/mensajes/{mensaje_id}/procesar", tags=["entrada"])
+def procesar(mensaje_id: int, con: Con):
+    """Extrae los datos del mensaje con el LLM local y los registra donde toque."""
+    try:
+        return extraccion.procesa_mensaje(con, mensaje_id)
+    except LookupError as err:
+        raise HTTPException(404, str(err)) from err
+
+
+@app.post("/entrada/procesar-pendientes", tags=["entrada"])
+def procesar_pendientes(con: Con, limite: Annotated[int, Query(ge=1, le=100)] = 20):
+    """Procesa los mensajes pendientes más antiguos (para un N8N programado)."""
+    ids = [r["id"] for r in con.execute(
+        "SELECT id FROM mensajes WHERE estado='pendiente' ORDER BY id LIMIT ?", (limite,))]
+    return [extraccion.procesa_mensaje(con, i) for i in ids]
 
 
 @app.post("/entrada/mensajes/{mensaje_id}/descartar", tags=["entrada"])

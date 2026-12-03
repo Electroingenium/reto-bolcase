@@ -19,6 +19,8 @@ uv run pytest                                   # tests
 
 | Método y ruta | Uso |
 |---|---|
+| `POST /entrada/mensajes/{id}/procesar` | El LLM local extrae los datos y los registra (solicitud, respuesta o precio de proveedor); lo dudoso queda en estado `revision` |
+| `POST /entrada/procesar-pendientes` | Procesa los pendientes (para un N8N programado) |
 | `POST /entrada/mensaje` | Correo, WhatsApp o llamada tal cual llega; no duplica si N8N reintenta (`id_externo`) e identifica al remitente |
 | `GET /entrada/mensajes?estado=pendiente` | Mensajes por procesar |
 | `POST /contactos`, `GET /contactos/resolver` | Directorio de clientes y proveedores (correo y teléfono) |
@@ -28,3 +30,20 @@ uv run pytest                                   # tests
 | `POST /precios-proveedor`, `GET /precios-proveedor/ultimo` | Precio negociado con el proveedor y último precio vigente |
 | `POST /llamadas` | Resumen estructurado de una llamada |
 | `POST /historico/importar` | Recarga el Excel histórico (no toca lo registrado por la API) |
+
+### LLM local (Ollama)
+
+La extracción usa **Qwen 3.5 9B** en local con Ollama: los mensajes no salen de la empresa.
+
+```powershell
+winget install Ollama.Ollama          # arranca el servidor en http://localhost:11434
+ollama pull qwen3.5:9b                # 6,6 GB; cabe en una GPU de 8 GB
+uv run python -m backend.evaluacion   # mide aciertos y tiempo con tests/data/mensajes_evaluacion.json
+```
+
+- Variables: `OLLAMA_URL`, `OLLAMA_MODELO` (por defecto `qwen3.5:9b`) y `OLLAMA_KEEP_ALIVE`
+  (`30m`: cargar el modelo en frío tarda 1-2 minutos).
+- El modelo devuelve JSON con un esquema fijo (todos los campos obligatorios) que se valida con
+  Pydantic. Una comprobación sin IA descarta medidas que no estén escritas en el mensaje.
+- Resultado en una RTX 4060 (8 GB): 18/18 mensajes del juego de ajuste y 10/10 del de control
+  (redactado aparte), unos 12 s por mensaje.

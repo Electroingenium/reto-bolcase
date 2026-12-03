@@ -1,0 +1,653 @@
+{
+ "resumen": {
+  "modelo": "qwen3.5:9b",
+  "conjunto": "mensajes",
+  "mensajes": 18,
+  "mensajes_correctos": 18,
+  "por_campo": {
+   "tipo": "18/18",
+   "medidas": "9/9",
+   "cantidades": "5/5",
+   "precios": "3/3",
+   "valido_hasta": "1/1",
+   "resultado": "6/6",
+   "precio_competencia": "1/1"
+  },
+  "segundos_medios": 12.43
+ },
+ "detalle": [
+  {
+   "n": 1,
+   "texto": "Buenas! Me pasas precio de 2 ruedas 29,5-25 EMR09? Las necesito para l",
+   "esperado": {
+    "tipo": "nueva_solicitud",
+    "medidas": [
+     "29,5-25"
+    ],
+    "cantidades": [
+     2
+    ]
+   },
+   "salida": {
+    "tipo": "nueva_solicitud",
+    "cliente": null,
+    "proveedor": null,
+    "id_oferta": null,
+    "resultado": null,
+    "motivo": null,
+    "precio_competencia": null,
+    "valido_hasta": null,
+    "lineas": [
+     {
+      "medida": "29,5-25",
+      "modelo": "EMR09",
+      "marca": null,
+      "cantidad": 2,
+      "precio": null
+     }
+    ],
+    "resumen": "Cliente solicita precio para 2 unidades de neumáticos 29,5-25 modelo EMR09 con entrega urgente."
+   },
+   "aciertos": {
+    "tipo": true,
+    "medidas": true,
+    "cantidades": true
+   },
+   "error": null,
+   "segundos": 11.76
+  },
+  {
+   "n": 2,
+   "texto": "Hola,\n\nNecesitamos presupuesto para 4 neumáticos 20,5-25 y 2 de 23,5-2",
+   "esperado": {
+    "tipo": "nueva_solicitud",
+    "medidas": [
+     "20,5-25",
+     "23,5-25"
+    ],
+    "cantidades": [
+     4,
+     2
+    ]
+   },
+   "salida": {
+    "tipo": "nueva_solicitud",
+    "cliente": "CLIENTE 05",
+    "proveedor": null,
+    "id_oferta": null,
+    "resultado": null,
+    "motivo": null,
+    "precio_competencia": null,
+    "valido_hasta": null,
+    "lineas": [
+     {
+      "medida": "20,5-25",
+      "modelo": null,
+      "marca": null,
+      "cantidad": 4,
+      "precio": null
+     },
+     {
+      "medida": "23,5-25",
+      "modelo": null,
+      "marca": null,
+      "cantidad": 2,
+      "precio": null
+     }
+    ],
+    "resumen": "Cliente CLIENTE 05 solicita presupuesto para 4 unidades de medida 20,5-25 y 2 unidades de medida 23,5-25 sin preferencia de marca."
+   },
+   "aciertos": {
+    "tipo": true,
+    "medidas": true,
+    "cantidades": true
+   },
+   "error": null,
+   "segundos": 15.42
+  },
+  {
+   "n": 3,
+   "texto": "Tienes 26,5-25 en Michelin o Bridgestone? Dame precio de dos",
+   "esperado": {
+    "tipo": "nueva_solicitud",
+    "medidas": [
+     "26,5-25"
+    ]
+   },
+   "salida": {
+    "tipo": "nueva_solicitud",
+    "cliente": null,
+    "proveedor": null,
+    "id_oferta": null,
+    "resultado": null,
+    "motivo": null,
+    "precio_competencia": null,
+    "valido_hasta": null,
+    "lineas": [
+     {
+      "medida": "26,5-25",
+      "modelo": null,
+      "marca": null,
+      "cantidad": null,
+      "precio": null
+     }
+    ],
+    "resumen": "Cliente solicita precio para neumáticos Michelin o Bridgestone de medida 26,5-25 y otra medida no especificada."
+   },
+   "aciertos": {
+    "tipo": true,
+    "medidas": true
+   },
+   "error": null,
+   "segundos": 13.39
+  },
+  {
+   "n": 4,
+   "texto": "Buenos días,\n\nOs confirmo precio para 29,5-25 EMR09: 2.010 €/ud, dispo",
+   "esperado": {
+    "tipo": "precio_proveedor",
+    "medidas": [
+     "29,5-25"
+    ],
+    "precios": [
+     2010
+    ],
+    "valido_hasta": "2026-12-15"
+   },
+   "salida": {
+    "tipo": "precio_proveedor",
+    "cliente": null,
+    "proveedor": "PROVEEDOR ITR",
+    "id_oferta": null,
+    "resultado": null,
+    "motivo": null,
+    "precio_competencia": null,
+    "valido_hasta": "2026-12-15",
+    "lineas": [
+     {
+      "medida": "29,5-25 EMR09",
+      "modelo": "EMR09",
+      "marca": null,
+      "cantidad": null,
+      "precio": 2010.0
+     }
+    ],
+    "resumen": "El proveedor ITR confirma el precio de 2.010 € por unidad para la medida 29,5-25 EMR09 con disponibilidad inmediata, válido hasta el 15/12."
+   },
+   "aciertos": {
+    "tipo": true,
+    "medidas": true,
+    "precios": true,
+    "valido_hasta": true
+   },
+   "error": null,
+   "segundos": 14.13
+  },
+  {
+   "n": 5,
+   "texto": "Actualización de precios: la 23,5-25 EMR09 pasa a 1.012,50 € y la 26,5",
+   "esperado": {
+    "tipo": "precio_proveedor",
+    "medidas": [
+     "23,5-25",
+     "26,5-25"
+    ],
+    "precios": [
+     1012.5,
+     1545
+    ]
+   },
+   "salida": {
+    "tipo": "precio_proveedor",
+    "cliente": null,
+    "proveedor": "PROVEEDOR ITR",
+    "id_oferta": null,
+    "resultado": null,
+    "motivo": null,
+    "precio_competencia": null,
+    "valido_hasta": null,
+    "lineas": [
+     {
+      "medida": "23,5-25 EMR09",
+      "modelo": "EMR09",
+      "marca": null,
+      "cantidad": null,
+      "precio": 1012.5
+     },
+     {
+      "medida": "26,5-25 EMR09",
+      "modelo": "EMR09",
+      "marca": null,
+      "cantidad": null,
+      "precio": 1545.0
+     }
+    ],
+    "resumen": "El proveedor ITR actualiza los precios de las medidas 23,5-25 EMR09 a 1.012,50 € y 26,5-25 EMR09 a 1.545 €, manteniendo el resto sin cambios."
+   },
+   "aciertos": {
+    "tipo": true,
+    "medidas": true,
+    "precios": true
+   },
+   "error": null,
+   "segundos": 18.19
+  },
+  {
+   "n": 6,
+   "texto": "Lo del 24.00-35 te lo dejo en 3080 la unidad",
+   "esperado": {
+    "tipo": "precio_proveedor",
+    "medidas": [
+     "24,00-35"
+    ],
+    "precios": [
+     3080
+    ]
+   },
+   "salida": {
+    "tipo": "precio_proveedor",
+    "cliente": null,
+    "proveedor": "PROVEEDOR ITR",
+    "id_oferta": null,
+    "resultado": null,
+    "motivo": null,
+    "precio_competencia": null,
+    "valido_hasta": null,
+    "lineas": [
+     {
+      "medida": "24.00-35",
+      "modelo": null,
+      "marca": null,
+      "cantidad": null,
+      "precio": 3080.0
+     }
+    ],
+    "resumen": "El proveedor PROVEEDOR ITR actualiza el precio de la medida 24.00-35 a 3080 € por unidad."
+   },
+   "aciertos": {
+    "tipo": true,
+    "medidas": true,
+    "precios": true
+   },
+   "error": null,
+   "segundos": 13.2
+  },
+  {
+   "n": 7,
+   "texto": "Lo de las 29,5-25 nos sale caro. Tenemos otra oferta a 3.300. Si os ac",
+   "esperado": {
+    "tipo": "respuesta_oferta",
+    "resultado": "contraoferta",
+    "precio_competencia": 3300
+   },
+   "salida": {
+    "tipo": "respuesta_oferta",
+    "cliente": "CLIENTE 18",
+    "proveedor": null,
+    "id_oferta": "C18-20261203",
+    "resultado": "contraoferta",
+    "motivo": "El cliente indica que el precio actual es caro y menciona una oferta de otro proveedor a 3.300 €, invitando a negociar.",
+    "precio_competencia": 3300.0,
+    "valido_hasta": null,
+    "lineas": [
+     {
+      "medida": "29,5-25",
+      "modelo": null,
+      "marca": null,
+      "cantidad": null,
+      "precio": null
+     }
+    ],
+    "resumen": "Cliente CLIENTE 18 rechaza el precio de la medida 29,5-25 citando una oferta de 3.300 € y pide acercamiento para negociar."
+   },
+   "aciertos": {
+    "tipo": true,
+    "resultado": true,
+    "precio_competencia": true
+   },
+   "error": null,
+   "segundos": 15.24
+  },
+  {
+   "n": 8,
+   "texto": "Hola,\n\nAdjunto pedido de las 2 ITR 20,5-25 que nos ofertasteis. ¿Nos c",
+   "esperado": {
+    "tipo": "respuesta_oferta",
+    "resultado": "aceptada"
+   },
+   "salida": {
+    "tipo": "respuesta_oferta",
+    "cliente": "CLIENTE 05",
+    "proveedor": null,
+    "id_oferta": "C05-20261203",
+    "resultado": "aceptada",
+    "motivo": "El cliente adjunta el pedido correspondiente a la oferta enviada.",
+    "precio_competencia": null,
+    "valido_hasta": null,
+    "lineas": [
+     {
+      "medida": "20,5-25",
+      "modelo": null,
+      "marca": null,
+      "cantidad": 2,
+      "precio": null
+     }
+    ],
+    "resumen": "El cliente CLIENTE 05 confirma la compra y adjunta el pedido por las 2 unidades de neumáticos ITR 20,5-25 ofertadas."
+   },
+   "aciertos": {
+    "tipo": true,
+    "resultado": true
+   },
+   "error": null,
+   "segundos": 14.45
+  },
+  {
+   "n": 9,
+   "texto": "Al final no, nos quedamos con otro proveedor que nos lo deja más barat",
+   "esperado": {
+    "tipo": "respuesta_oferta",
+    "resultado": "rechazada"
+   },
+   "salida": {
+    "tipo": "respuesta_oferta",
+    "cliente": "CLIENTE 13",
+    "proveedor": null,
+    "id_oferta": "C13-20261203",
+    "resultado": "rechazada",
+    "motivo": "El cliente indica que se queda con otro proveedor porque este es más barato.",
+    "precio_competencia": null,
+    "valido_hasta": null,
+    "lineas": [],
+    "resumen": "Cliente CLIENTE 13 rechaza la oferta C13-20261203 para neumáticos ITR 29,5-25 al decidir quedarse con otro proveedor que ofrece un precio más bajo."
+   },
+   "aciertos": {
+    "tipo": true,
+    "resultado": true
+   },
+   "error": null,
+   "segundos": 11.74
+  },
+  {
+   "n": 10,
+   "texto": "Ok adelante con las EMR09, mándalas cuando puedas",
+   "esperado": {
+    "tipo": "respuesta_oferta",
+    "resultado": "aceptada"
+   },
+   "salida": {
+    "tipo": "respuesta_oferta",
+    "cliente": "CLIENTE 01",
+    "proveedor": null,
+    "id_oferta": "C01-20261203",
+    "resultado": "aceptada",
+    "motivo": "Confirma la compra ('Ok adelante') y pide envío.",
+    "precio_competencia": null,
+    "valido_hasta": null,
+    "lineas": [],
+    "resumen": "El cliente CLIENTE 01 acepta la oferta de neumáticos ITR EMR09 (medida 29,5-25) y solicita el envío."
+   },
+   "aciertos": {
+    "tipo": true,
+    "resultado": true
+   },
+   "error": null,
+   "segundos": 10.9
+  },
+  {
+   "n": 11,
+   "texto": "Gracias por la oferta. De momento lo dejamos parado, el cliente final ",
+   "esperado": {
+    "tipo": "respuesta_oferta",
+    "resultado": "sin_decision"
+   },
+   "salida": {
+    "tipo": "respuesta_oferta",
+    "cliente": "CLIENTE 14",
+    "proveedor": null,
+    "id_oferta": "C14-20261203",
+    "resultado": "sin_decision",
+    "motivo": "el cliente final no ha confirmado la obra",
+    "precio_competencia": null,
+    "valido_hasta": null,
+    "lineas": [],
+    "resumen": "El cliente agradece la oferta pero aplaza la decisión porque el cliente final no ha confirmado la obra."
+   },
+   "aciertos": {
+    "tipo": true,
+    "resultado": true
+   },
+   "error": null,
+   "segundos": 9.94
+  },
+  {
+   "n": 12,
+   "texto": "Gracias! Buena semana 👍",
+   "esperado": {
+    "tipo": "otro"
+   },
+   "salida": {
+    "tipo": "otro",
+    "cliente": null,
+    "proveedor": null,
+    "id_oferta": null,
+    "resultado": null,
+    "motivo": null,
+    "precio_competencia": null,
+    "valido_hasta": null,
+    "lineas": [],
+    "resumen": "Mensaje de agradecimiento y saludo sin datos comerciales."
+   },
+   "aciertos": {
+    "tipo": true
+   },
+   "error": null,
+   "segundos": 7.91
+  },
+  {
+   "n": 13,
+   "texto": "Les informamos de que nuestras oficinas permanecerán cerradas el 8 de ",
+   "esperado": {
+    "tipo": "otro"
+   },
+   "salida": {
+    "tipo": "otro",
+    "cliente": null,
+    "proveedor": null,
+    "id_oferta": null,
+    "resultado": null,
+    "motivo": null,
+    "precio_competencia": null,
+    "valido_hasta": null,
+    "lineas": [],
+    "resumen": "Información sobre cierre de oficinas por festivo el 8 de diciembre."
+   },
+   "aciertos": {
+    "tipo": true
+   },
+   "error": null,
+   "segundos": 8.06
+  },
+  {
+   "n": 14,
+   "texto": "Me podéis decir qué vale la 27,00-49? Una sola",
+   "esperado": {
+    "tipo": "nueva_solicitud",
+    "medidas": [
+     "27,00-49"
+    ],
+    "cantidades": [
+     1
+    ]
+   },
+   "salida": {
+    "tipo": "nueva_solicitud",
+    "cliente": null,
+    "proveedor": null,
+    "id_oferta": null,
+    "resultado": null,
+    "motivo": null,
+    "precio_competencia": null,
+    "valido_hasta": null,
+    "lineas": [
+     {
+      "medida": "27,00-49",
+      "modelo": null,
+      "marca": null,
+      "cantidad": 1,
+      "precio": null
+     }
+    ],
+    "resumen": "Cliente solicita precio para una unidad de la medida 27,00-49."
+   },
+   "aciertos": {
+    "tipo": true,
+    "medidas": true,
+    "cantidades": true
+   },
+   "error": null,
+   "segundos": 11.14
+  },
+  {
+   "n": 15,
+   "texto": "Necesitamos 35/65-33 para un dumper, 2 uds, es urgente.",
+   "esperado": {
+    "tipo": "nueva_solicitud",
+    "medidas": [
+     "35/65-33"
+    ],
+    "cantidades": [
+     2
+    ]
+   },
+   "salida": {
+    "tipo": "nueva_solicitud",
+    "cliente": "CLIENTE 21",
+    "proveedor": null,
+    "id_oferta": null,
+    "resultado": null,
+    "motivo": null,
+    "precio_competencia": null,
+    "valido_hasta": null,
+    "lineas": [
+     {
+      "medida": "35/65-33",
+      "modelo": null,
+      "marca": null,
+      "cantidad": 2,
+      "precio": null
+     }
+    ],
+    "resumen": "Cliente CLIENTE 21 solicita urgentemente 2 unidades de neumáticos 35/65-33 para un dumper."
+   },
+   "aciertos": {
+    "tipo": true,
+    "medidas": true,
+    "cantidades": true
+   },
+   "error": null,
+   "segundos": 12.53
+  },
+  {
+   "n": 16,
+   "texto": "vale pero si me la dejas a 3.300 te la compro ya",
+   "esperado": {
+    "tipo": "respuesta_oferta",
+    "resultado": "contraoferta"
+   },
+   "salida": {
+    "tipo": "respuesta_oferta",
+    "cliente": "CLIENTE 17",
+    "proveedor": null,
+    "id_oferta": "C17-20261203",
+    "resultado": "contraoferta",
+    "motivo": "El cliente acepta la compra si se mejora el precio a 3.300 €.",
+    "precio_competencia": null,
+    "valido_hasta": null,
+    "lineas": [
+     {
+      "medida": "29,5-25",
+      "modelo": "EMY04",
+      "marca": "ITR",
+      "cantidad": null,
+      "precio": 3300.0
+     }
+    ],
+    "resumen": "El cliente CLIENTE 17 hace una contraoferta para la medida 29,5-25 (modelo EMY04, marca ITR), ofreciendo comprarla a 3.300 € en lugar del precio de oferta."
+   },
+   "aciertos": {
+    "tipo": true,
+    "resultado": true
+   },
+   "error": null,
+   "segundos": 15.67
+  },
+  {
+   "n": 17,
+   "texto": "Buenos días, os confirmamos que esta semana no hay cambios de precio.",
+   "esperado": {
+    "tipo": [
+     "precio_proveedor",
+     "otro"
+    ]
+   },
+   "salida": {
+    "tipo": "precio_proveedor",
+    "cliente": null,
+    "proveedor": "PROVEEDOR ITR",
+    "id_oferta": null,
+    "resultado": null,
+    "motivo": null,
+    "precio_competencia": null,
+    "valido_hasta": null,
+    "lineas": [],
+    "resumen": "El proveedor ITR confirma que no hay cambios de precio esta semana."
+   },
+   "aciertos": {
+    "tipo": true
+   },
+   "error": null,
+   "segundos": 8.66
+  },
+  {
+   "n": 18,
+   "texto": "Necesito precio de 2 750/65-25 por favor",
+   "esperado": {
+    "tipo": "nueva_solicitud",
+    "medidas": [
+     "750/65-25"
+    ],
+    "cantidades": [
+     2
+    ]
+   },
+   "salida": {
+    "tipo": "nueva_solicitud",
+    "cliente": null,
+    "proveedor": null,
+    "id_oferta": null,
+    "resultado": null,
+    "motivo": null,
+    "precio_competencia": null,
+    "valido_hasta": null,
+    "lineas": [
+     {
+      "medida": "750/65-25",
+      "modelo": null,
+      "marca": null,
+      "cantidad": 2,
+      "precio": null
+     }
+    ],
+    "resumen": "Cliente solicita precio para 2 unidades de neumáticos 750/65-25."
+   },
+   "aciertos": {
+    "tipo": true,
+    "medidas": true,
+    "cantidades": true
+   },
+   "error": null,
+   "segundos": 11.41
+  }
+ ]
+}
