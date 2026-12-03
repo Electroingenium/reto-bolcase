@@ -149,6 +149,8 @@ tr:last-child td { border-bottom: 0; }
 .page-title { margin: 7px 0 23px; }
 .page-title .icon-tile { width: 45px; height: 45px; margin-bottom: 8px; }
 .page-title h1 { font-size: clamp(2rem, 4vw, 3.2rem); letter-spacing: -.06em; line-height: 1.18; }
+.title-with-icon { display: flex; align-items: center; gap: 12px; }
+.title-with-icon .icon-tile { margin-bottom: 0; }
 .page-title p { color: var(--muted); margin-top: 8px; }
 .quote-grid { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 17px; align-items: start; }
 .quote-details { display: grid; gap: 17px; min-width: 0; }
@@ -199,9 +201,7 @@ tr:last-child td { border-bottom: 0; }
 .quote-result dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 15px; padding: 18px 21px 0; margin: 0; }
 .quote-result dt { color: var(--muted); font-size: .88rem; }
 .quote-result dd { margin: 3px 0 0; font-weight: 700; }
-.quote-result details { border-top: 1px solid var(--line); padding: 15px 21px; margin-top: 16px; color: #453b33; }
-.quote-result details summary { cursor: pointer; font-weight: 700; }
-.quote-result pre { white-space: pre-wrap; overflow-wrap: anywhere; font: inherit; font-size: .9rem; }
+.quote-actions { border-top: 1px solid var(--line); padding: 15px 21px; margin-top: 16px; }
 .notice { padding: 11px 13px; background: #faeae2; color: #782f1d; border-radius: 7px; margin-bottom: 8px; }
 .notice button { color: inherit; border: 0; background: transparent; font-weight: 700; text-decoration: underline; }
 .quote-result > .notice { margin: 15px 21px 0; }

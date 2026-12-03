@@ -1,7 +1,7 @@
 import { lazy, Suspense, useEffect, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import {
-  Activity, ArrowUpRight, Calculator, CalendarDays, CheckCircle2, ChevronDown,
+  Activity, ArrowUpRight, Calculator, CalendarDays, CheckCircle2, ChevronDown, Download,
   Euro, History, Layers3, LayoutGrid, Plus, Search, Target, TrendingUp,
 } from 'lucide-react'
 import {
@@ -259,25 +259,34 @@ function VolumeChart({ data }) {
 }
 
 function QuotePage({ data, quote, showQuote }) {
-  const [form, setForm] = useState({ medida: '', marca: '', cliente: '', pcompra: '', fecha: '' })
+  const [form, setForm] = useState({ medida: '', marca: '', cliente: '', pcompra: '' })
   const [pending, setPending] = useState(false)
   const [error, setError] = useState('')
+  const options = data?.opciones
   const fields = [
-    ['medida', 'Medida y modelo', '26,5-25 EMR09'],
-    ['marca', 'Marca', 'ITR'],
-    ['cliente', 'Cliente', 'CLIENTE 13'],
+    ['marca', 'Marca', 'ITR', options?.marca, 'quote-tyre-brand'],
+    ['medida', 'Medida y modelo', 'Selecciona o escribe una medida', modelsForBrand(form.marca), 'quote-tyre-model'],
+    ['cliente', 'Cliente', 'CLIENTE 13', options?.cliente, 'quote-client-code'],
   ]
+
+  function modelsForBrand(brand) {
+    const key = brand.trim().toUpperCase()
+    if (!key) return options?.medida
+    const models = (data?.historial ?? [])
+      .filter((offer) => offer.marca.trim().toUpperCase() === key)
+      .map((offer) => offer.medida.trim())
+    return [...new Set(models)].sort((a, b) => a.localeCompare(b, 'es'))
+  }
 
   async function submit(event) {
     event.preventDefault()
     setPending(true)
     setError('')
     try {
-      const { fecha, ...values } = form
       const item = await request('/cotizaciones', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ ...values, pcompra: Number(values.pcompra), ...(fecha ? { fecha } : {}) }),
+        body: JSON.stringify({ ...form, pcompra: Number(form.pcompra) }),
       })
       showQuote(item)
     } catch (cause) {
@@ -287,33 +296,43 @@ function QuotePage({ data, quote, showQuote }) {
     }
   }
 
-  function update(event) {
-    const { name, value } = event.target
-    setForm((before) => ({ ...before, [name]: value }))
+  function update(name, value) {
+    setForm((before) => {
+      const next = { ...before, [name]: value }
+      if (name === 'marca' && value.trim() && before.medida) {
+        const models = modelsForBrand(value)
+        const selected = before.medida.trim().toUpperCase()
+        if (models.length && !models.some((model) => model.toUpperCase() === selected)) {
+          next.medida = ''
+        }
+      }
+      return next
+    })
   }
 
   return <>
-    <div className="page-title"><span className="icon-tile"><Calculator size={22} /></span><h1>Cotizador industrial</h1>
+    <div className="page-title">
+      <h1 className="title-with-icon"><span className="icon-tile" aria-hidden="true"><Calculator size={22} /></span>Cotizador</h1>
       <p>Calcula un precio de venta a partir del coste del proveedor y del historial comercial.</p></div>
     <div className="quote-grid">
-      <form className="card form-card" onSubmit={submit}>
+      <form className="card form-card" onSubmit={submit} autoComplete="off">
         <h2>Datos de la oferta</h2>
-        {fields.map(([name, label, placeholder]) => <label key={name}>{label}
-          <input required name={name} list={'options-' + name} placeholder={placeholder} value={form[name]}
-            maxLength="120" onChange={update} />
-          <datalist id={'options-' + name}>{data?.opciones[name].map((item) => <option value={item} key={item} />)}</datalist>
+        {fields.map(([name, label, placeholder, suggestions, inputName]) => <label key={name}>{label}
+          <input required name={inputName} autoComplete="off" list={'options-' + name} placeholder={placeholder}
+            value={form[name]} maxLength="120" onChange={(event) => update(name, event.target.value)} />
+          <datalist id={'options-' + name}>{suggestions?.map((item) => <option value={item} key={item} />)}</datalist>
         </label>)}
         <label>Coste del proveedor (€)<input required type="number" min="0.01" max="1000000000" step="0.01"
-          name="pcompra" placeholder="1600,00" value={form.pcompra} onChange={update} /></label>
-        <label>Fecha de referencia<input type="date" name="fecha" max={data?.hoy} value={form.fecha || data?.hoy || ''} onChange={update} /></label>
+          name="quote-supplier-cost" autoComplete="off" placeholder="1600,00" value={form.pcompra}
+          onChange={(event) => update('pcompra', event.target.value)} /></label>
         {error && <p className="notice" role="alert">{error}</p>}
         <button type="submit" className="button primary" disabled={pending}><Calculator size={18} />{pending ? 'Calculando…' : 'Calcular cotización'}</button>
       </form>
       <div className="quote-details">
+        <QuoteResult quote={quote} />
         <Suspense fallback={<section className="card tyre-card" role="status">Cargando vista 3D…</section>}>
           <TyrePreview value={form.medida || quote?.medida || ''} />
         </Suspense>
-        <QuoteResult quote={quote} />
       </div>
     </div>
   </>
@@ -345,7 +364,11 @@ function QuoteResult({ quote }) {
     </div>
     <dl>{figures.map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</dl>
     {result.ALERTA_CAUCHO && <p className="notice">{result.ALERTA_CAUCHO}</p>}
-    <details><summary>Ver informe del modelo</summary><pre>{result.informe}</pre></details>
+    <div className="quote-actions">
+      <a className="button primary" href={`/api/cotizaciones/${quote.id}/informe.pdf`} download>
+        <Download size={18} /> Descargar informe PDF
+      </a>
+    </div>
   </section>
 }
 

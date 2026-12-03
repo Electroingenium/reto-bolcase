@@ -14,7 +14,7 @@ npm --prefix frontend run build
 uv run uvicorn main:app --host 127.0.0.1 --port 8000
 ```
 
-Abre [el panel local](http://127.0.0.1:8000). La [documentación de la API](http://127.0.0.1:8000/docs) incluye los esquemas de ambos endpoints.
+Abre [el panel local](http://127.0.0.1:8000). La [documentación de la API](http://127.0.0.1:8000/docs) incluye los datos de las rutas y la descarga de informes en PDF.
 
 Para editar el frontend con recarga en directo, mantén FastAPI en el puerto 8000 y ejecuta `npm --prefix frontend run dev` en otra terminal. Vite redirige `/api` a FastAPI.
 
@@ -23,7 +23,7 @@ Para editar el frontend con recarga en directo, mantén FastAPI en el puerto 800
 - En cada arranque se importan los cuatro libros Excel existentes y `mercado.csv`. El proceso se puede ejecutar por separado con `uv run python -m database`. Volver a importar reemplaza los ejemplos y conserva las cotizaciones guardadas.
 - Las ofertas anonimizadas alimentan el modelo y el panel. Las tarifas y las hojas de resultados se guardan en PostgreSQL como datos de referencia. Los indicadores de mercado proceden de `mercado.csv`.
 - Los filtros de seis y doce meses toman como referencia la última oferta importada. La tasa de aceptación usa todas las ofertas del período y el margen medio es el promedio de `(PVP − coste) / PVP`.
-- Cada cotización utiliza las ofertas anteriores a su fecha de referencia y guarda el resultado completo de `cotizar()`. Si el formulario omite la fecha, se usa la fecha de Madrid.
+- El servidor usa la fecha actual de Madrid para cada cotización, consulta las ofertas anteriores a ese día y guarda el resultado completo de `cotizar()`.
 - La configuración de Compose deja PostgreSQL en `127.0.0.1:55432` con credenciales de desarrollo. Define `DATABASE_URL` antes de iniciar FastAPI para usar otra base PostgreSQL.
 
 La aplicación se sirve en la interfaz local y utiliza la base de datos de desarrollo de Compose.

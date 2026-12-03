@@ -1,27 +1,24 @@
 import math
 from collections import defaultdict
 from contextlib import asynccontextmanager
-from datetime import date, datetime
+from datetime import datetime
 from statistics import mean
 from typing import Annotated, Literal
 from zoneinfo import ZoneInfo
 
 import psycopg
 from fastapi import FastAPI, HTTPException, Request
-from fastapi.responses import FileResponse, JSONResponse
+from fastapi.responses import FileResponse, JSONResponse, Response
 from fastapi.staticfiles import StaticFiles
 from psycopg.types.json import Jsonb
 from pydantic import BaseModel, Field, StringConstraints, field_validator
 
 from database import ROOT, connect, pricing_data, seed
 from pricing_pipeline import cotizar, size_key, width_rim
+from quote_pdf import render_quote_pdf
 
 Text = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=120)]
 DIST = ROOT / "frontend" / "dist"
-
-
-def madrid_today():
-    return datetime.now(ZoneInfo("Europe/Madrid")).date()
 
 
 class QuoteInput(BaseModel):
@@ -29,7 +26,6 @@ class QuoteInput(BaseModel):
     medida: Text
     marca: Text
     cliente: Text
-    fecha: date = Field(default_factory=madrid_today)
 
     @field_validator("medida")
     @classmethod
@@ -37,13 +33,6 @@ class QuoteInput(BaseModel):
         key = size_key(value)
         if key is None or min(width_rim(key)) <= 0 or not math.isfinite(width_rim(key)[0]):
             raise ValueError("Introduce una medida válida, por ejemplo 26,5-25 EMR09.")
-        return value
-
-    @field_validator("fecha")
-    @classmethod
-    def valid_date(cls, value):
-        if value > madrid_today():
-            raise ValueError("La fecha no puede ser futura.")
         return value
 
 
@@ -127,18 +116,19 @@ def dashboard(periodo: Literal["todo", "6m", "12m"] = "todo"):
         "cotizaciones": quotes,
         "opciones": {key: [ref["value"] for ref in refs if ref["field"] == key]
                      for key in ("marca", "cliente", "medida")},
-        "hoy": madrid_today(),
     }
 
 
 @app.post("/api/cotizaciones", status_code=201)
 def create_quote(payload: QuoteInput):
+    fecha = datetime.now(ZoneInfo("Europe/Madrid")).date()
     inputs = payload.model_dump()
+    inputs["fecha"] = fecha
     inputs["marca"] = inputs["marca"].upper()
     inputs["cliente"] = inputs["cliente"].upper()
     with connect() as db:
         db.execute("SET TRANSACTION ISOLATION LEVEL REPEATABLE READ")
-        hist, market = pricing_data(db, payload.fecha)
+        hist, market = pricing_data(db, fecha)
         if hist.empty or not hist["RESULTADO"].eq("aceptada").any():
             raise HTTPException(422, "No hay ofertas aceptadas anteriores a esta fecha para calcular la cotización.")
         raw_result = cotizar(**inputs, hist=hist, mercado=market)
@@ -151,6 +141,22 @@ def create_quote(payload: QuoteInput):
             VALUES (%(fecha)s, %(medida)s, %(marca)s, %(cliente)s, %(pcompra)s, %(result)s)
             RETURNING *
         """, {**inputs, "result": Jsonb(result)}).fetchone()
+
+
+@app.get("/api/cotizaciones/{quote_id}/informe.pdf", response_class=Response,
+         responses={200: {"content": {"application/pdf": {}}}})
+def download_quote_report(quote_id: int):
+    with connect() as db:
+        quote = db.execute("SELECT * FROM quotes WHERE id = %s", (quote_id,)).fetchone()
+    if quote is None:
+        raise HTTPException(404, "No se encontró la cotización.")
+    return Response(
+        render_quote_pdf(quote), media_type="application/pdf",
+        headers={
+            "Content-Disposition": f'attachment; filename="cotizacion-bolcase-{quote_id}.pdf"',
+            "Cache-Control": "no-store",
+        },
+    )
 
 
 if (DIST / "index.html").is_file():
