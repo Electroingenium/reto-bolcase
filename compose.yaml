@@ -1,4 +1,32 @@
 services:
+  frontend:
+    build: ./frontend
+    ports:
+      - "127.0.0.1:8000:80"
+    depends_on:
+      backend:
+        condition: service_healthy
+        restart: true
+    healthcheck:
+      test: ["CMD", "wget", "-q", "--spider", "http://127.0.0.1/"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+
+  backend:
+    build: .
+    environment:
+      DATABASE_URL: postgresql://bolcase:bolcase@db:5432/bolcase
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "from urllib.request import urlopen; urlopen('http://127.0.0.1:8000/openapi.json', timeout=3).close()"]
+      interval: 5s
+      timeout: 4s
+      retries: 12
+      start_period: 15s
+
   db:
     image: postgres:17-alpine
     environment:

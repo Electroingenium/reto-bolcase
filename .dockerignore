@@ -1,0 +1,16 @@
+**
+!Dockerfile
+!pyproject.toml
+!uv.lock
+!main.py
+!database.py
+!pricing_pipeline.py
+!quote_pdf.py
+!mercado.csv
+!tarifas_bolcase.xlsx
+!pipeline_resultados.xlsx
+!knn_pvp_resultados.xlsx
+!Información complementaria/
+!Información complementaria/OFERTAS_anonimizado.xlsx
+!assets/
+!assets/bolcase-logo.png
