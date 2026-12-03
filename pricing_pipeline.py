@@ -15,6 +15,7 @@ Inputs: Información complementaria/OFERTAS_anonimizado.xlsx (offer history),
         tarifas_bolcase.xlsx (scrape_tarifas.py), mercado.csv (IPC + rubber index, filled in by you).
 All tunable weights are in CONFIG.
 """
+import itertools
 import re
 from datetime import date
 import numpy as np
@@ -32,7 +33,10 @@ CONFIG = {
     "peso_otros_clientes": 0.3,   # weight of other clients' price for same size+brand in 1st estimate
     "peso_historico_ipc": 0.3,    # weight of IPC-adjusted past price for same size in 2nd estimate
     "banda_margen": (0.10, 0.90), # 2nd estimate markup kept inside these quantiles of accepted markups
-    "peso_caucho_coste": 0.30,    # assumed share of supplier cost that follows the rubber price
+    "peso_caucho_coste": "auto",  # share of supplier cost that follows rubber: "auto" = estimated
+                                  # from repeat purchases (see peso_caucho), or a fixed number
+    "peso_caucho_defecto": 0.30,  # used by "auto" when there are too few purchase pairs
+    "min_pares_caucho": 8,
     "tolerancia_caucho": 0.05,    # warn if supplier cost deviates more than this from the expected cost
     "prob_alta": 0.70, "prob_baja": 0.40,  # thresholds for Alta / Media / Baja
 }
@@ -140,6 +144,38 @@ def primera_estimacion(o, hist):
     return precio, notas
 
 
+def modelo(medida):
+    return re.sub(r"\s+", " ", str(medida)).strip().upper()
+
+
+def peso_caucho(hist, mercado):
+    """Share of supplier cost that follows the rubber price, estimated from repeat purchases.
+
+    For every pair of purchases of the same model and brand on different dates, compare
+    log(cost change) with log(rubber change) and fit a line through the origin:
+    log(c1/c0) = s * log(r1/r0). Falls back to CONFIG["peso_caucho_coste"] when there are fewer
+    than CONFIG["min_pares_caucho"] pairs or no rubber data. Returns (share, description).
+    """
+    cfg = CONFIG["peso_caucho_coste"]
+    fallback = cfg if isinstance(cfg, (int, float)) else CONFIG["peso_caucho_defecto"]
+    if cfg != "auto":
+        return fallback, f"{fallback:.0%} (fijo en CONFIG)"
+    xs, ys = [], []
+    h = hist.assign(MOD=hist["MEDIDA"].map(modelo)).drop_duplicates(["MOD", "MARCA", "FECHA", "PCOMPRA"])
+    for _, g in h.groupby(["MOD", "MARCA"]):
+        g = g.sort_values("FECHA")
+        for (_, a), (_, b) in itertools.combinations(g.iterrows(), 2):
+            ra, rb = indice(mercado, "CAUCHO", a["FECHA"]), indice(mercado, "CAUCHO", b["FECHA"])
+            if a["FECHA"] != b["FECHA"] and ra and rb and ra != rb:
+                xs.append(np.log(rb / ra))
+                ys.append(np.log(b["PCOMPRA"] / a["PCOMPRA"]))
+    if len(xs) < CONFIG["min_pares_caucho"]:
+        return fallback, f"{fallback:.0%} (por defecto: solo {len(xs)} pares de compras)"
+    x, y = np.array(xs), np.array(ys)
+    s = float(np.clip((x @ y) / (x @ x), 0, 1))
+    return s, f"{s:.0%} (estimado con {len(xs)} pares de compras)"
+
+
 def comparacion(o, precio1, hist, mercado):
     """IPC, rubber price and past margins -> second estimate."""
     notas = []
@@ -160,18 +196,21 @@ def comparacion(o, precio1, hist, mercado):
         a = CONFIG["peso_historico_ipc"]
         precio2 = (1 - a) * precio1 + a * ref
 
-    # Rubber: is the supplier cost in line with the rubber trend since the last purchase of this size?
+    # Rubber: is the supplier cost in line with the rubber trend since the last purchase of this tyre?
+    # Last purchase of the same model (e.g. "23,5-25 EMR09"), else of the same size and brand.
     caucho_hoy = indice(mercado, "CAUCHO", hoy)
-    last = hist[(hist["KEY"] == o["KEY"]) & (hist["MARCA"] == o["MARCA"])].sort_values("FECHA").tail(1)
+    same_brand = hist[(hist["KEY"] == o["KEY"]) & (hist["MARCA"] == o["MARCA"])]
+    same_model = same_brand[same_brand["MEDIDA"].map(modelo) == modelo(o["MEDIDA"])]
+    last = (same_model if len(same_model) else same_brand).sort_values("FECHA").tail(1)
     alerta_caucho = None
     if caucho_hoy and len(last):
         c0 = indice(mercado, "CAUCHO", last["FECHA"].iloc[0])
         if c0:
-            s = CONFIG["peso_caucho_coste"]
+            s, info = peso_caucho(hist, mercado)
             esperado = last["PCOMPRA"].iloc[0] * (1 + s * (caucho_hoy / c0 - 1))
             dif = o["PCOMPRA"] / esperado - 1
-            notas.append(f"Caucho {caucho_hoy / c0 - 1:+.1%} desde la ultima compra: coste esperado "
-                         f"{esperado:,.0f} EUR, proveedor {dif:+.1%}")
+            notas.append(f"Caucho {caucho_hoy / c0 - 1:+.1%} desde la ultima compra; peso en coste {info}: "
+                         f"coste esperado {esperado:,.0f} EUR, proveedor {dif:+.1%}")
             if abs(dif) > CONFIG["tolerancia_caucho"]:
                 alerta_caucho = f"Coste proveedor {dif:+.1%} respecto a la evolucion del caucho: revisar/negociar"
     elif not caucho_hoy:
