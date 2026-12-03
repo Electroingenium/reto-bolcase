@@ -263,19 +263,21 @@ function QuotePage({ data, quote, showQuote }) {
   const [pending, setPending] = useState(false)
   const [error, setError] = useState('')
   const options = data?.opciones
+  const brands = relatedOptions('medida', form.medida, 'marca')
+  const models = form.marca.trim() ? relatedOptions('marca', form.marca, 'medida') : options?.medida
   const fields = [
-    ['marca', 'Marca', 'ITR', options?.marca, 'quote-tyre-brand'],
-    ['medida', 'Medida y modelo', 'Selecciona o escribe una medida', modelsForBrand(form.marca), 'quote-tyre-model'],
+    ['marca', 'Marca', 'ITR', brands.length ? brands : options?.marca, 'quote-tyre-brand'],
+    ['medida', 'Medida y modelo', 'Selecciona o escribe una medida', models, 'quote-tyre-model'],
     ['cliente', 'Cliente', 'CLIENTE 13', options?.cliente, 'quote-client-code'],
   ]
 
-  function modelsForBrand(brand) {
-    const key = brand.trim().toUpperCase()
-    if (!key) return options?.medida
-    const models = (data?.historial ?? [])
-      .filter((offer) => offer.marca.trim().toUpperCase() === key)
-      .map((offer) => offer.medida.trim())
-    return [...new Set(models)].sort((a, b) => a.localeCompare(b, 'es'))
+  function relatedOptions(field, value, relatedField) {
+    const key = value.trim().toUpperCase()
+    if (!key) return []
+    const matches = (data?.historial ?? [])
+      .filter((offer) => offer[field].trim().toUpperCase() === key)
+      .map((offer) => offer[relatedField].trim())
+    return [...new Set(matches)].sort((a, b) => a.localeCompare(b, 'es'))
   }
 
   async function submit(event) {
@@ -300,10 +302,19 @@ function QuotePage({ data, quote, showQuote }) {
     setForm((before) => {
       const next = { ...before, [name]: value }
       if (name === 'marca' && value.trim() && before.medida) {
-        const models = modelsForBrand(value)
+        const matchingModels = relatedOptions('marca', value, 'medida')
         const selected = before.medida.trim().toUpperCase()
-        if (models.length && !models.some((model) => model.toUpperCase() === selected)) {
+        if (matchingModels.length && !matchingModels.some((model) => model.toUpperCase() === selected)) {
           next.medida = ''
+        }
+      }
+      if (name === 'medida') {
+        const matchingBrands = relatedOptions('medida', value, 'marca')
+        const selected = before.marca.trim().toUpperCase()
+        if (matchingBrands.length === 1) {
+          next.marca = matchingBrands[0]
+        } else if (matchingBrands.length && !matchingBrands.some((brand) => brand.toUpperCase() === selected)) {
+          next.marca = ''
         }
       }
       return next
