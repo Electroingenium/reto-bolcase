@@ -12,6 +12,7 @@ import BolcaseLogo from './BolcaseLogo'
 import './styles.css'
 
 const TyrePreview = lazy(() => import('./TyrePreview'))
+const isDemo = import.meta.env.MODE === 'demo'
 
 const euro = new Intl.NumberFormat('es-ES', { style: 'currency', currency: 'EUR', maximumFractionDigits: 2 })
 const integer = new Intl.NumberFormat('es-ES')
@@ -34,6 +35,11 @@ const sections = [
 ]
 
 async function request(path, options) {
+  if (isDemo) {
+    const { demoRequest } = await import('./demo')
+    options?.signal?.throwIfAborted()
+    return demoRequest(path, options)
+  }
   const response = await fetch('/api' + path, options)
   const data = await response.json().catch(() => null)
   if (!response.ok) {
@@ -103,6 +109,7 @@ function App() {
         <a className="button primary compact" href="#cotizar" onClick={() => setQuote(null)}><Plus size={19} /> Nueva cotización</a>
       </header>
       <main className="content">
+        {isDemo && <p className="notice">Demo con datos ficticios. Las cotizaciones son simuladas y se guardan en este navegador.</p>}
         {error && <div className="notice" role="alert">{error} <button type="button" onClick={reload}>Reintentar</button></div>}
         {page === 'panel' && <Dashboard data={dashboard} period={period} setPeriod={(value) => {
           setLoading(true)
@@ -324,7 +331,8 @@ function QuotePage({ data, quote, showQuote }) {
   return <>
     <div className="page-title">
       <h1 className="title-with-icon"><span className="icon-tile" aria-hidden="true"><Calculator size={22} /></span>Cotizador</h1>
-      <p>Calcula un precio de venta a partir del coste del proveedor y del historial comercial.</p></div>
+      <p>{isDemo ? 'Simula un precio de venta a partir del coste del proveedor.'
+        : 'Calcula un precio de venta a partir del coste del proveedor y del historial comercial.'}</p></div>
     <div className="quote-grid">
       <form className="card form-card" onSubmit={submit} autoComplete="off">
         <h2>Datos de la oferta</h2>
@@ -375,11 +383,11 @@ function QuoteResult({ quote }) {
     </div>
     <dl>{figures.map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</dl>
     {result.ALERTA_CAUCHO && <p className="notice">{result.ALERTA_CAUCHO}</p>}
-    <div className="quote-actions">
+    {!isDemo && <div className="quote-actions">
       <a className="button primary" href={`/api/cotizaciones/${quote.id}/informe.pdf`} download>
         <Download size={18} /> Descargar informe PDF
       </a>
-    </div>
+    </div>}
   </section>
 }
 
