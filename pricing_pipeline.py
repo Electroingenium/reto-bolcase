@@ -248,13 +248,13 @@ def clasificar(p):
     return "Alta" if p >= CONFIG["prob_alta"] else ("Baja" if p < CONFIG["prob_baja"] else "Media")
 
 
-def calculo_margen(o, precio, model):
+def calculo_margen(o, precio, model, markup_range):
     itr = o["MARCA"] == "ITR"
     margen = precio - o["PCOMPRA"]
     p = prob(model, margen / o["PCOMPRA"], itr)
     # price with highest expected margin = P(win) x margin, scanned only over markups seen in
     # accepted offers (the probability model knows nothing outside that range)
-    grid = np.linspace(*MARKUP_RANGE, 101)
+    grid = np.linspace(*markup_range, 101)
     em = [prob(model, m, itr) * o["PCOMPRA"] * m for m in grid]
     mo = grid[int(np.argmax(em))]
     return {"MARGEN_EUR": margen, "MARGEN_PCT_COSTE": margen / o["PCOMPRA"], "MARGEN_PCT_PVP": margen / precio,
@@ -272,9 +272,8 @@ def cotizar(pcompra, medida, marca, cliente, fecha=None, hist=None, mercado=None
     p1, n1 = primera_estimacion(o, hist)
     p2, n2, alerta = comparacion(o, p1, hist, mercado)
     model = modelo_probabilidad(hist)
-    global MARKUP_RANGE
-    MARKUP_RANGE = tuple(hist.loc[hist["RESULTADO"] == "aceptada", "MARKUP"].quantile([0.05, 0.95]))
-    m = calculo_margen(o, p2, model)
+    markup_range = tuple(hist.loc[hist["RESULTADO"] == "aceptada", "MARKUP"].quantile([0.05, 0.95]))
+    m = calculo_margen(o, p2, model, markup_range)
     clase = clasificar(m["PROB_ACEPTACION"])
     informe = "\n".join(
         [f"{medida} {marca} | {cliente} | coste {pcompra:,.2f} EUR",
