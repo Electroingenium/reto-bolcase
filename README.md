@@ -18,8 +18,12 @@ Para ver los registros, ejecuta `docker compose logs -f`. Si ya hay otro servido
 
 ## Datos y cálculos
 
-- En cada arranque se importan los cuatro libros Excel existentes y `mercado.csv`. El proceso se puede ejecutar por separado con `uv run python -m database`. Volver a importar reemplaza los ejemplos y conserva las cotizaciones guardadas.
-- Las ofertas anonimizadas alimentan el modelo y el panel. Las tarifas y las hojas de resultados se guardan en PostgreSQL como datos de referencia. Los indicadores de mercado proceden de `mercado.csv`.
+- PostgreSQL almacena el histórico de ofertas, los indicadores de mercado y las cotizaciones. El catálogo del formulario se obtiene de las marcas, medidas y clientes del histórico.
+- Al crear un volumen nuevo, PostgreSQL aplica el esquema y carga los datos iniciales de `db/`. El volumen existente conserva sus tablas y sus datos al reiniciar o actualizar Compose. Si usas una base externa vacía, ejecuta `db/01-schema.sql` y `db/02-initial-data.sql` con `psql` en ese orden.
 - Los filtros de seis y doce meses toman como referencia la última oferta importada. La tasa de aceptación usa todas las ofertas del período y el margen medio es el promedio de `(PVP − coste) / PVP`.
 - El servidor usa la fecha actual de Madrid para cada cotización, consulta las ofertas anteriores a ese día y guarda el resultado completo de `cotizar()`.
 - La configuración de Compose permite conectar herramientas locales a PostgreSQL en `127.0.0.1:55432` con las credenciales de desarrollo de `compose.yaml`.
+
+## Catálogo de la demo estática
+
+GitHub Pages usa una copia del catálogo en `frontend/src/demo-catalog.json`. Para actualizarla desde una base con clientes anonimizados, ejecuta `uv run python -m database export-demo-catalog --output frontend/src/demo-catalog.json` desde la raíz. El comando usa `DATABASE_URL` si está definida. Las ofertas y las cotizaciones de la demo se simulan en el navegador.

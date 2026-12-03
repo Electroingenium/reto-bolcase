@@ -11,8 +11,6 @@ COPY pyproject.toml uv.lock ./
 RUN uv sync --locked --no-dev --no-install-project --no-cache
 
 COPY main.py database.py pricing_pipeline.py quote_pdf.py ./
-COPY mercado.csv tarifas_bolcase.xlsx pipeline_resultados.xlsx knn_pvp_resultados.xlsx ./
-COPY ["Información complementaria/OFERTAS_anonimizado.xlsx", "Información complementaria/"]
 COPY assets/bolcase-logo.png assets/bolcase-logo.png
 
 USER 10001:10001

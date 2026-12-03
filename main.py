@@ -1,6 +1,5 @@
 import math
 from collections import defaultdict
-from contextlib import asynccontextmanager
 from datetime import datetime
 from statistics import mean
 from typing import Annotated, Literal
@@ -13,7 +12,7 @@ from fastapi.staticfiles import StaticFiles
 from psycopg.types.json import Jsonb
 from pydantic import BaseModel, Field, StringConstraints, field_validator
 
-from database import ROOT, connect, pricing_data, seed
+from database import ROOT, connect, pricing_data
 from pricing_pipeline import cotizar, size_key, width_rim
 from quote_pdf import render_quote_pdf
 
@@ -36,13 +35,7 @@ class QuoteInput(BaseModel):
         return value
 
 
-@asynccontextmanager
-async def lifespan(_app):
-    seed()
-    yield
-
-
-app = FastAPI(title="Bolcase · Cotización industrial", lifespan=lifespan)
+app = FastAPI(title="Bolcase · Cotización industrial")
 
 
 @app.exception_handler(psycopg.OperationalError)

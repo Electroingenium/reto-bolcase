@@ -21,7 +21,7 @@ services:
       db:
         condition: service_healthy
     healthcheck:
-      test: ["CMD", "python", "-c", "from urllib.request import urlopen; urlopen('http://127.0.0.1:8000/openapi.json', timeout=3).close()"]
+      test: ["CMD", "python", "-c", "from urllib.request import urlopen; urlopen('http://127.0.0.1:8000/api/dashboard?periodo=6m', timeout=3).close()"]
       interval: 5s
       timeout: 4s
       retries: 12
@@ -37,8 +37,9 @@ services:
       - "127.0.0.1:55432:5432"
     volumes:
       - bolcase_data:/var/lib/postgresql/data
+      - ./db:/docker-entrypoint-initdb.d:ro
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U bolcase -d bolcase"]
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "bolcase", "-d", "bolcase"]
       interval: 2s
       timeout: 3s
       retries: 20
